@@ -1,5 +1,5 @@
 /*
-* Package argon2simp hashes and verifies passwords with Argon2id.
+Package argon2simp hashes and verifies passwords with Argon2id.
 
 Every hash is a PHC string that carries its own salt and settings:
 
