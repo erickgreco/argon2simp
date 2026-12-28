@@ -79,6 +79,12 @@ func TestHashRejectsInvalidParams(t *testing.T) {
 	}
 }
 
+func TestHashRejectsNilParams(t *testing.T) {
+	if _, err := Hash("secret", nil); !errors.Is(err, ErrInvalidParams) {
+		t.Errorf("Hash() error = %v, want %v", err, ErrInvalidParams)
+	}
+}
+
 func TestVerify(t *testing.T) {
 	own := mustHash(t, "secret")
 
@@ -176,6 +182,12 @@ func TestNeedsRehash(t *testing.T) {
 				t.Errorf("NeedsRehash() = %v, want %v", got, tt.want)
 			}
 		})
+	}
+}
+
+func TestNeedsRehashNilParams(t *testing.T) {
+	if !NeedsRehash(referenceHash, nil) {
+		t.Errorf("NeedsRehash() = false, want true")
 	}
 }
 

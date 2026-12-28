@@ -36,7 +36,8 @@ const (
 )
 
 func (p *Params) valid() bool {
-	return p.Time >= 1 && p.Time <= maxTime &&
+	return p != nil &&
+		p.Time >= 1 && p.Time <= maxTime &&
 		p.Threads >= 1 && p.Threads <= maxThreads &&
 		// * RFC 9106 requires at least 8 KiB of memory per thread.
 		p.Memory >= 8*uint32(p.Threads) && p.Memory <= maxMemory &&

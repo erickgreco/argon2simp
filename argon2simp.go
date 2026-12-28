@@ -56,13 +56,15 @@ func Verify(password, encoded string) (bool, error) {
 }
 
 /*
-* NeedsRehash reports whether encoded is weaker than params, or not a valid hash.
+NeedsRehash reports whether encoded is weaker than params, or not a valid hash.
+
+It also returns true if params is nil, so that the following Hash call returns ErrInvalidParams.
 
 Call it after a successful Verify, while the password is still available.
 */
 func NeedsRehash(encoded string, params *Params) bool {
 	current, _, _, err := decode(encoded)
-	if err != nil {
+	if err != nil || params == nil {
 		return true
 	}
 
